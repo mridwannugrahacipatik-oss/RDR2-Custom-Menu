@@ -1,1 +1,327 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDR2 Custom Menu</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #100e0b;
+  color: #f4ead8;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+  background: linear-gradient(#49331e, #17130f);
+  border-bottom: 2px solid #9b7542;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  letter-spacing: 4px;
+  font-size: 30px;
+}
+
+header p {
+  color: #d5ad68;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+button, select {
+  background: #382b1c;
+  color: #f4ead8;
+  border: 1px solid #9b7542;
+  padding: 11px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover, button.active {
+  background: #806037;
+}
+
+.panel {
+  background: #211b15;
+  border: 1px solid #57452e;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #493a29;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.hint {
+  display: block;
+  color: #bcae98;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+input {
+  accent-color: #d6ad68;
+}
+
+input[type="range"] {
+  width: 120px;
+}
+
+.note {
+  margin-top: 20px;
+  padding: 12px;
+  background: #302518;
+  border-left: 3px solid #d6ad68;
+  color: #d9c9ae;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #92816b;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <p>FRONTIER INTERFACE CONCEPT</p>
+  <h1>RDR2 CUSTOM MENU</h1>
+  <p>UNOFFICIAL UI PROTOTYPE · VERSION 2.0</p>
+</header>
+
+<div class="container">
+
+<div class="menu">
+  <button class="active" onclick="openPage('physics',this)">PHYSICS</button>
+  <button onclick="openPage('gameplay',this)">GAMEPLAY</button>
+  <button onclick="openPage('controls',this)">CONTROLS</button>
+  <button onclick="openPage('settings',this)">SETTINGS</button>
+  <button onclick="openPage('about',this)">ABOUT</button>
+</div>
+
+<div class="panel">
+
+<section class="page active" id="physics">
+<h2>Physics Laboratory</h2>
+
+<div class="item">
+  <div>
+    <b>Ragdoll Reaction</b>
+    <span class="hint">Concept toggle</span>
+  </div>
+  <input type="checkbox">
+</div>
+
+<div class="item">
+  <div>
+    <b>Response Preset</b>
+    <span class="hint">Simulation preset</span>
+  </div>
+  <select>
+    <option>Standard</option>
+    <option>Loose</option>
+    <option>Heavy</option>
+    <option>Arcade</option>
+  </select>
+</div>
+
+<div class="item">
+  <div>
+    <b>Physics Intensity</b>
+    <span class="hint">Simulation value</span>
+  </div>
+  <input type="range" min="0" max="100" value="50">
+</div>
+
+<div class="item">
+  <div>
+    <b>Reaction Variation</b>
+    <span class="hint">Concept variation</span>
+  </div>
+  <input type="checkbox" checked>
+</div>
+</section>
+
+<section class="page" id="gameplay">
+<h2>Gameplay</h2>
+
+<div class="item">
+  <b>HUD Visibility</b>
+  <input type="checkbox" checked>
+</div>
+
+<div class="item">
+  <b>Camera Preset</b>
+  <select>
+    <option>Default</option>
+    <option>Cinematic</option>
+    <option>Wide</option>
+  </select>
+</div>
+</section>
+
+<section class="page" id="controls">
+<h2>Controls</h2>
+
+<div class="item">
+  <b>Open Menu</b>
+  <span>OPTIONS</span>
+</div>
+
+<div class="item">
+  <b>Navigate</b>
+  <span>D-PAD</span>
+</div>
+
+<div class="item">
+  <b>Select / Back</b>
+  <span>X / O</span>
+</div>
+</section>
+
+<section class="page" id="settings">
+<h2>Settings</h2>
+
+<div class="item">
+  <b>Save Configuration</b>
+  <button onclick="saveConfig()">SAVE</button>
+</div>
+
+<div class="item">
+  <b>Reset Configuration</b>
+  <button onclick="resetConfig()">RESET</button>
+</div>
+
+<p id="status" class="hint">Ready.</p>
+</section>
+
+<section class="page" id="about">
+<h2>About Project</h2>
+<p>RDR2 Custom Menu is an unofficial interface concept.</p>
+
+<div class="note">
+  IMPORTANT: This is an HTML UI prototype.
+  It does not modify RDR2 game files and is not a
+  functional PS4 mod.
+</div>
+</section>
+
+</div>
+</div>
+
+<footer>
+RDR2 CUSTOM MENU · FAN-MADE PROJECT
+</footer>
+
+<script>
+function openPage(id, button) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.querySelectorAll('.menu button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+
+function saveConfig() {
+  const settings = [];
+
+  document.querySelectorAll(
+    '.panel input, .panel select'
+  ).forEach(el => {
+    settings.push({
+      type: el.type,
+      value: el.type === 'checkbox'
+        ? el.checked
+        : el.value
+    });
+  });
+
+  localStorage.setItem(
+    'rdr2_config',
+    JSON.stringify(settings)
+  );
+
+  document.getElementById('status').textContent =
+    'Configuration saved!';
+}
+
+function resetConfig() {
+  localStorage.removeItem('rdr2_config');
+  location.reload();
+}
+
+function loadConfig() {
+  const saved = JSON.parse(
+    localStorage.getItem('rdr2_config') || 'null'
+  );
+
+  if (!saved) return;
+
+  const elements = document.querySelectorAll(
+    '.panel input, .panel select'
+  );
+
+  elements.forEach((el, i) => {
+    if (!saved[i]) return;
+
+    if (el.type === 'checkbox') {
+      el.checked = saved[i].value;
+    } else {
+      el.value = saved[i].value;
+    }
+  });
+}
+
+loadConfig();
+</script>
+
+</body>
+</html>
+
