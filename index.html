@@ -1,0 +1,49 @@
+<style>
+body {
+  background: rgba(16, 14, 11, 0.8);
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.panel {
+  pointer-events: auto;
+  width: min(700px, 90vw);
+  margin: 5vh auto;
+}
+.focused {
+  outline: 2px solid #d6ad68;
+}
+</style>
+
+<script>
+let index = 0;
+const items = () => [...document.querySelectorAll(
+  '.item button, .item input, .item select'
+)];
+
+function updateFocus() {
+  items().forEach(el => el.classList.remove('focused'));
+  const el = items()[index];
+  if (el) el.classList.add('focused');
+}
+
+document.addEventListener('keydown', e => {
+  const up = ['ArrowUp', 'PadDpadUp'];
+  const down = ['ArrowDown', 'PadDpadDown'];
+
+  if (up.includes(e.key) || up.includes(e.code)) {
+    index = Math.max(0, index - 1);
+  } else if (down.includes(e.key) || down.includes(e.code)) {
+    index = Math.min(items().length - 1, index + 1);
+  } else if (e.key === 'Enter' || e.code === 'KeyX') {
+    items()[index]?.click();
+  }
+
+  updateFocus();
+  e.preventDefault();
+});
+
+updateFocus();
+</script>
